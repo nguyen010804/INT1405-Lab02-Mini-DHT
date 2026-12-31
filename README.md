@@ -10,7 +10,7 @@
 | Mã sinh viên | N23DCCN041 |
 | Họ tên | Trần Cao Nguyên |
 | Lớp | D23CQCN01-N |
-| Email trường | [EMAIL_TRUONG] |
+| Email trường | n23dccn041@student.ptithcm.edu.vn |
 
 ## B. Thông tin bài tập
 
