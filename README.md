@@ -8,7 +8,7 @@
 | Học phần | INT1405 Hệ thống Phân tán |
 | Giảng viên | Lê Hà Thanh |
 | Mã sinh viên | N23DCCN041 |
-| Họ tên | Trần Nguyên |
+| Họ tên | Trần Cao Nguyên |
 | Lớp | D23CQCN01-N |
 | Email trường | [EMAIL_TRUONG] |
 
