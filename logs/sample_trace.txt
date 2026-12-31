@@ -1,0 +1,257 @@
+
+=== PHẦN 1: 6 node lập thành vòng Chord ===
+22:41:00 [NodeA] ID=56508 tại 127.0.0.1:5201, tạo vòng mới
+22:41:01 [NodeB] ID=25916 tại 127.0.0.1:5202, vào vòng, successor = NodeA
+22:41:01 [NodeC] ID=29253 tại 127.0.0.1:5203, vào vòng, successor = NodeA
+22:41:01 [NodeD] ID=57451 tại 127.0.0.1:5204, vào vòng, successor = NodeA
+22:41:01 [NodeE] ID=30280 tại 127.0.0.1:5205, vào vòng, successor = NodeA
+22:41:01 [NodeF] ID=56744 tại 127.0.0.1:5206, vào vòng, successor = NodeA
+22:41:01 [NodeA] successor: NodeA -> NodeC
+22:41:01 [NodeD] successor: NodeA -> NodeC
+22:41:01 [NodeB] successor: NodeA -> NodeC
+22:41:01 [NodeC] successor: NodeA -> NodeE
+22:41:01 [NodeF] successor: NodeA -> NodeE
+22:41:01 [NodeA] successor: NodeC -> NodeB
+22:41:01 [NodeD] successor: NodeC -> NodeB
+22:41:02 [NodeF] successor: NodeE -> NodeC
+22:41:02 [NodeA] successor: NodeB -> NodeD
+22:41:02 [NodeF] successor: NodeC -> NodeB
+22:41:02 [NodeF] successor: NodeB -> NodeD
+22:41:02 [NodeA] successor: NodeD -> NodeF
+22:41:03 [CLIENT] Vòng: NodeA(56508) -> NodeF(56744) -> NodeD(57451) -> NodeB(25916) -> NodeC(29253) -> NodeE(30280)
+22:41:03 [NodeA] Finger table (gộp các dòng cùng successor):
+22:41:03 [NodeA]     i=0  start=56509  -> NodeF(56744)
+22:41:03 [NodeA]     i=8  start=56764  -> NodeD(57451)
+22:41:03 [NodeA]     i=10 start=57532  -> NodeB(25916)
+22:41:03 [SYSTEM] KẾT QUẢ: PASS - successor và finger table của cả 6 node đúng
+
+=== PHẦN 2: tra tên, lặp và đệ quy ===
+22:41:03 [RPC] RPC -> 5201 route(7542, []) | marshal 43 byte
+22:41:03 [RPC] RPC <- 5201 route = {'done': False, 'node': {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}}
+22:41:03 [RPC] RPC -> 5204 route(7542, []) | marshal 43 byte
+22:41:03 [RPC] RPC <- 5204 route = {'done': True, 'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}}
+22:41:03 [RPC] RPC -> 5202 ping() | marshal 34 byte
+22:41:03 [RPC] RPC <- 5202 ping = 25916
+22:41:03 [RPC] RPC -> 5202 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5202 get_state = {'me': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, 'predecessor': {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, 'successors': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}], 'fingers': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5202 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5202 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731692.814198}
+22:41:03 [RPC] RPC -> 5203 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5203 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731692.8143027}
+22:41:03 [RPC] RPC -> 5205 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5205 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731692.8144593}
+22:41:03 [RPC] RPC -> 5201 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731691.3011925}
+22:41:03 [CLIENT] Tra lặp NodeA: key=7542 | đường đi NodeA -> NodeD | record ở NodeB | địa chỉ 127.0.0.1:5201
+22:41:03 [RPC] RPC -> 5201 find_successor(7542, 0) | marshal 51 byte
+22:41:03 [RPC] RPC <- 5201 find_successor = {'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, 'path': ['NodeA', 'NodeD']}
+22:41:03 [RPC] RPC -> 5202 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5202 get_state = {'me': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, 'predecessor': {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, 'successors': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}], 'fingers': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5202 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5202 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731692.814198}
+22:41:03 [RPC] RPC -> 5203 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5203 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731692.8143027}
+22:41:03 [RPC] RPC -> 5205 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5205 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731692.8144593}
+22:41:03 [RPC] RPC -> 5201 get(7542,) | marshal 37 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201, 'version': 1798731661001000535, 'expires': 1798731691.3011925}
+22:41:03 [CLIENT] Tra đệ quy NodeA: key=7542 | đường đi NodeA -> NodeD | record ở NodeB | địa chỉ 127.0.0.1:5201
+22:41:03 [RPC] RPC -> 5201 route(43077, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5201 route = {'done': False, 'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}}
+22:41:03 [RPC] RPC -> 5202 route(43077, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5202 route = {'done': False, 'node': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}}
+22:41:03 [RPC] RPC -> 5205 route(43077, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5205 route = {'done': True, 'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}}
+22:41:03 [RPC] RPC -> 5201 ping() | marshal 34 byte
+22:41:03 [RPC] RPC <- 5201 ping = 56508
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202, 'version': 1798731661103387424, 'expires': 1798731692.9228525}
+22:41:03 [RPC] RPC -> 5206 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202, 'version': 1798731661103387424, 'expires': 1798731692.9229777}
+22:41:03 [RPC] RPC -> 5204 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202, 'version': 1798731661103387424, 'expires': 1798731692.9231815}
+22:41:03 [RPC] RPC -> 5202 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra lặp NodeB: key=43077 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5202
+22:41:03 [RPC] RPC -> 5201 find_successor(43077, 0) | marshal 52 byte
+22:41:03 [RPC] RPC <- 5201 find_successor = {'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'path': ['NodeA', 'NodeB', 'NodeE']}
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202, 'version': 1798731661103387424, 'expires': 1798731692.9228525}
+22:41:03 [RPC] RPC -> 5206 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202, 'version': 1798731661103387424, 'expires': 1798731692.9229777}
+22:41:03 [RPC] RPC -> 5204 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202, 'version': 1798731661103387424, 'expires': 1798731692.9231815}
+22:41:03 [RPC] RPC -> 5202 get(43077,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra đệ quy NodeB: key=43077 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5202
+22:41:03 [RPC] RPC -> 5201 route(39927, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5201 route = {'done': False, 'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}}
+22:41:03 [RPC] RPC -> 5202 route(39927, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5202 route = {'done': False, 'node': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}}
+22:41:03 [RPC] RPC -> 5205 route(39927, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5205 route = {'done': True, 'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}}
+22:41:03 [RPC] RPC -> 5201 ping() | marshal 34 byte
+22:41:03 [RPC] RPC <- 5201 ping = 56508
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203, 'version': 1798731661204490561, 'expires': 1798731693.0274785}
+22:41:03 [RPC] RPC -> 5206 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203, 'version': 1798731661204490561, 'expires': 1798731693.0275934}
+22:41:03 [RPC] RPC -> 5204 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203, 'version': 1798731661204490561, 'expires': 1798731693.0277686}
+22:41:03 [RPC] RPC -> 5202 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra lặp NodeC: key=39927 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5203
+22:41:03 [RPC] RPC -> 5201 find_successor(39927, 0) | marshal 52 byte
+22:41:03 [RPC] RPC <- 5201 find_successor = {'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'path': ['NodeA', 'NodeB', 'NodeE']}
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203, 'version': 1798731661204490561, 'expires': 1798731693.0274785}
+22:41:03 [RPC] RPC -> 5206 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203, 'version': 1798731661204490561, 'expires': 1798731693.0275934}
+22:41:03 [RPC] RPC -> 5204 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203, 'version': 1798731661204490561, 'expires': 1798731693.0277686}
+22:41:03 [RPC] RPC -> 5202 get(39927,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra đệ quy NodeC: key=39927 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5203
+22:41:03 [RPC] RPC -> 5201 route(44209, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5201 route = {'done': False, 'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}}
+22:41:03 [RPC] RPC -> 5202 route(44209, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5202 route = {'done': False, 'node': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}}
+22:41:03 [RPC] RPC -> 5205 route(44209, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5205 route = {'done': True, 'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}}
+22:41:03 [RPC] RPC -> 5201 ping() | marshal 34 byte
+22:41:03 [RPC] RPC <- 5201 ping = 56508
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204, 'version': 1798731661305475901, 'expires': 1798731693.1159754}
+22:41:03 [RPC] RPC -> 5206 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204, 'version': 1798731661305475901, 'expires': 1798731693.1164453}
+22:41:03 [RPC] RPC -> 5204 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204, 'version': 1798731661305475901, 'expires': 1798731693.1170328}
+22:41:03 [RPC] RPC -> 5202 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra lặp NodeD: key=44209 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5204
+22:41:03 [RPC] RPC -> 5201 find_successor(44209, 0) | marshal 52 byte
+22:41:03 [RPC] RPC <- 5201 find_successor = {'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'path': ['NodeA', 'NodeB', 'NodeE']}
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204, 'version': 1798731661305475901, 'expires': 1798731693.1159754}
+22:41:03 [RPC] RPC -> 5206 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204, 'version': 1798731661305475901, 'expires': 1798731693.1164453}
+22:41:03 [RPC] RPC -> 5204 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204, 'version': 1798731661305475901, 'expires': 1798731693.1170328}
+22:41:03 [RPC] RPC -> 5202 get(44209,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra đệ quy NodeD: key=44209 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5204
+22:41:03 [RPC] RPC -> 5201 route(37931, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5201 route = {'done': False, 'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}}
+22:41:03 [RPC] RPC -> 5202 route(37931, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5202 route = {'done': False, 'node': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}}
+22:41:03 [RPC] RPC -> 5205 route(37931, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5205 route = {'done': True, 'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}}
+22:41:03 [RPC] RPC -> 5201 ping() | marshal 34 byte
+22:41:03 [RPC] RPC <- 5201 ping = 56508
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205, 'version': 1798731661406078382, 'expires': 1798731693.2219322}
+22:41:03 [RPC] RPC -> 5206 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205, 'version': 1798731661406078382, 'expires': 1798731693.2221394}
+22:41:03 [RPC] RPC -> 5204 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205, 'version': 1798731661406078382, 'expires': 1798731693.2223196}
+22:41:03 [RPC] RPC -> 5202 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra lặp NodeE: key=37931 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5205
+22:41:03 [RPC] RPC -> 5201 find_successor(37931, 0) | marshal 52 byte
+22:41:03 [RPC] RPC <- 5201 find_successor = {'node': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'path': ['NodeA', 'NodeB', 'NodeE']}
+22:41:03 [RPC] RPC -> 5201 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5201 get_state = {'me': {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, 'predecessor': {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, 'successors': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}], 'fingers': [{'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5201 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205, 'version': 1798731661406078382, 'expires': 1798731693.2219322}
+22:41:03 [RPC] RPC -> 5206 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5206 get = {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205, 'version': 1798731661406078382, 'expires': 1798731693.2221394}
+22:41:03 [RPC] RPC -> 5204 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5204 get = {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205, 'version': 1798731661406078382, 'expires': 1798731693.2223196}
+22:41:03 [RPC] RPC -> 5202 get(37931,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = None
+22:41:03 [CLIENT] Tra đệ quy NodeE: key=37931 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5205
+22:41:03 [RPC] RPC -> 5201 route(20184, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5201 route = {'done': False, 'node': {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}}
+22:41:03 [RPC] RPC -> 5204 route(20184, []) | marshal 44 byte
+22:41:03 [RPC] RPC <- 5204 route = {'done': True, 'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}}
+22:41:03 [RPC] RPC -> 5202 ping() | marshal 34 byte
+22:41:03 [RPC] RPC <- 5202 ping = 25916
+22:41:03 [RPC] RPC -> 5202 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5202 get_state = {'me': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, 'predecessor': {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, 'successors': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}], 'fingers': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5202 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731693.3303502}
+22:41:03 [RPC] RPC -> 5203 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5203 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731693.3306444}
+22:41:03 [RPC] RPC -> 5205 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5205 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731693.3310235}
+22:41:03 [RPC] RPC -> 5201 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731691.8117516}
+22:41:03 [CLIENT] Tra lặp NodeF: key=20184 | đường đi NodeA -> NodeD | record ở NodeB | địa chỉ 127.0.0.1:5206
+22:41:03 [RPC] RPC -> 5201 find_successor(20184, 0) | marshal 52 byte
+22:41:03 [RPC] RPC <- 5201 find_successor = {'node': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, 'path': ['NodeA', 'NodeD']}
+22:41:03 [RPC] RPC -> 5202 get_state() | marshal 39 byte
+22:41:03 [RPC] RPC <- 5202 get_state = {'me': {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}, 'predecessor': {'id': 57451, 'name': 'NodeD', 'host': '127.0.0.1', 'port': 5204}, 'successors': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}], 'fingers': [{'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 29253, 'name': 'NodeC', 'host': '127.0.0.1', 'port': 5203}, {'id': 30280, 'name': 'NodeE', 'host': '127.0.0.1', 'port': 5205}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 56508, 'name': 'NodeA', 'host': '127.0.0.1', 'port': 5201}, {'id': 25916, 'name': 'NodeB', 'host': '127.0.0.1', 'port': 5202}]}
+22:41:03 [RPC] RPC -> 5202 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5202 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731693.3303502}
+22:41:03 [RPC] RPC -> 5203 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5203 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731693.3306444}
+22:41:03 [RPC] RPC -> 5205 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5205 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731693.3310235}
+22:41:03 [RPC] RPC -> 5201 get(20184,) | marshal 38 byte
+22:41:03 [RPC] RPC <- 5201 get = {'id': 56744, 'name': 'NodeF', 'host': '127.0.0.1', 'port': 5206, 'version': 1798731661507139589, 'expires': 1798731691.8117516}
+22:41:03 [CLIENT] Tra đệ quy NodeF: key=20184 | đường đi NodeA -> NodeD | record ở NodeB | địa chỉ 127.0.0.1:5206
+22:41:03 [SYSTEM] KẾT QUẢ: PASS - 200 lượt tra ngẫu nhiên đều đúng, trung bình 1.42 chặng, nhiều nhất 2
+
+=== PHẦN 3: nhắn tin qua tên ===
+22:41:03 [CLIENT] Tra lặp NodeC: key=39927 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5203
+22:41:03 [NodeC] Nhận tin từ Nguyên: 'Xin chào NodeC'
+22:41:03 [CLIENT] Gửi 'Xin chào NodeC' -> NodeC đã nhận tại 127.0.0.1:5203
+22:41:03 [SYSTEM] KẾT QUẢ: PASS - tin tới đúng node, client chỉ biết tên
+
+=== PHẦN 4: NodeC đổi địa chỉ ===
+22:41:03 [SYSTEM] NodeC rời 127.0.0.1:5203, quay lại ở cổng 5213 với cùng ID=29253
+22:41:03 [NodeC] ID=29253 tại 127.0.0.1:5213, vào vòng, successor = NodeE
+22:41:03 [CLIENT] 127.0.0.1:5203 không còn là NodeC. Bỏ địa chỉ đã nhớ, tra lại DHT
+22:41:03 [CLIENT] Tra lặp NodeC: key=39927 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5203
+22:41:03 [CLIENT] 127.0.0.1:5203 không còn là NodeC. Bỏ địa chỉ đã nhớ, tra lại DHT
+22:41:03 [NodeB] successor: NodeC -> NodeE
+22:41:04 [CLIENT] Tra lặp NodeC: key=39927 | đường đi NodeA -> NodeB -> NodeE | record ở NodeA | địa chỉ 127.0.0.1:5213
+22:41:04 [NodeC] Nhận tin từ Nguyên: 'Bạn chuyển nhà rồi à?'
+22:41:04 [CLIENT] Gửi 'Bạn chuyển nhà rồi à?' -> NodeC đã nhận tại 127.0.0.1:5213
+22:41:04 [SYSTEM] KẾT QUẢ: PASS - client tự tìm được địa chỉ mới
+22:41:04 [NodeB] successor: NodeE -> NodeC
+22:41:04 [SYSTEM] KẾT QUẢ: PASS - vòng đã cập nhật địa chỉ mới của NodeC
+
+=== PHẦN 5: node đang giữ record bị crash ===
+22:41:04 [SYSTEM] NodeB (đang giữ record của NodeF) crash
+22:41:04 [CLIENT] Tra lặp NodeF: key=20184 | đường đi NodeA -> NodeD | record ở NodeE | địa chỉ 127.0.0.1:5206
+22:41:04 [NodeF] Nhận tin từ Nguyên: 'Vẫn tìm thấy bạn'
+22:41:04 [CLIENT] Gửi 'Vẫn tìm thấy bạn' -> NodeF đã nhận tại 127.0.0.1:5206
+22:41:04 [SYSTEM] KẾT QUẢ: PASS - tra được NodeF nhờ bản sao ở node kế tiếp
+22:41:04 [NodeD] successor: NodeB -> NodeC
+22:41:04 [SYSTEM] KẾT QUẢ: PASS - vòng tự sửa, còn 5 node
+
+=== PHẦN 6: số chặng tăng theo O(log N) ===
+22:41:04 [BENCH]      N  log2(N)  Finger table   Tuần tự
+22:41:04 [BENCH]      8        3          1.68       3.5
+22:41:04 [BENCH]     32        5          2.51      15.7
+22:41:04 [BENCH]    128        7          3.41      62.9
+22:41:04 [BENCH]    512        9          4.31     246.5
+22:41:05 [BENCH]   2048       11          5.29    1037.8
+22:41:05 [SYSTEM] KẾT QUẢ: PASS - số chặng trung bình không vượt log2(N)
+
+=== TỔNG KẾT: TẤT CẢ ĐẠT ===

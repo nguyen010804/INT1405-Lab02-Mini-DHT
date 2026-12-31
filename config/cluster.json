@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "interval": 0.3,
+  "nodes": [
+    {"name": "NodeA", "port": 5201}, {"name": "NodeB", "port": 5202},
+    {"name": "NodeC", "port": 5203}, {"name": "NodeD", "port": 5204},
+    {"name": "NodeE", "port": 5205}, {"name": "NodeF", "port": 5206}
+  ]
+}
