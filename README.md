@@ -93,14 +93,6 @@ python -m unittest discover -s tests -v
 
 ### Ảnh chụp màn hình chương trình đã chạy
 
-**Phần 1: vòng Chord và finger table**
-
-![Phần 1: vòng Chord và finger table](screenshots/01-vong-chord.png)
-
-**Phần 2 và 3: tra tên lặp, đệ quy, nhắn tin**
-
-![Phần 2 và 3: tra tên lặp, đệ quy, nhắn tin](screenshots/02-tra-ten.png)
-
 **Phần 4: NodeC đổi địa chỉ**
 
 ![Phần 4: NodeC đổi địa chỉ](screenshots/03-doi-dia-chi.png)
